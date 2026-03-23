@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Lucky Draw</title>
+</head>
+<body style="text-align:center; font-family:Arial;">
+
+  <h1>🎉 Lucky Draw 🎉</h1>
+  
+  <input type="text" id="name" placeholder="Enter your name"><br><br>
+  
+  <button onclick="draw()">Try Your Luck</button>
+
+  <h2 id="result"></h2>
+
+  <script>
+    function draw() {
+      let name = document.getElementById("name").value;
+      let number = Math.floor(Math.random() * 100);
+
+      if(name === "") {
+        alert("Enter your name!");
+        return;
+      }
+
+      if(number > 50) {
+        document.getElementById("result").innerHTML =
+        "🎉 Congrats " + name + "! You WON!";
+      } else {
+        document.getElementById("result").innerHTML =
+        "😢 Sorry " + name + ", try again!";
+      }
+    }
+  </script>
+
+</body>
+</html>
