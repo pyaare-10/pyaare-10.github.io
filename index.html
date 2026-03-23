@@ -1,34 +1,69 @@
 <!DOCTYPE html>
 <html>
 <head>
-  <title>Lucky Draw</title>
+  <title>Lucky Draw Pro</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: linear-gradient(135deg, #000, #222);
+      color: white;
+      text-align: center;
+    }
+    .box {
+      margin-top: 100px;
+    }
+    h1 {
+      color: gold;
+    }
+    input {
+      padding: 10px;
+      border-radius: 5px;
+      border: none;
+      width: 200px;
+    }
+    button {
+      padding: 10px 20px;
+      margin-top: 10px;
+      background: gold;
+      border: none;
+      border-radius: 5px;
+      font-weight: bold;
+    }
+    #result {
+      margin-top: 20px;
+      font-size: 22px;
+    }
+  </style>
 </head>
-<body style="text-align:center; font-family:Arial;">
+<body>
 
-  <h1>🎉 Lucky Draw 🎉</h1>
-  
-  <input type="text" id="name" placeholder="Enter your name"><br><br>
-  
-  <button onclick="draw()">Try Your Luck</button>
+  <div class="box">
+    <h1>🎰 Lucky Draw</h1>
+    <p>Try your luck now!</p>
 
-  <h2 id="result"></h2>
+    <input type="text" id="name" placeholder="Enter your name"><br>
+    <button onclick="play()">Play Now</button>
+
+    <div id="result"></div>
+  </div>
 
   <script>
-    function draw() {
+    function play() {
       let name = document.getElementById("name").value;
-      let number = Math.floor(Math.random() * 100);
+      let num = Math.floor(Math.random() * 10);
 
       if(name === "") {
         alert("Enter your name!");
         return;
       }
 
-      if(number > 50) {
+      if(num > 5) {
         document.getElementById("result").innerHTML =
-        "🎉 Congrats " + name + "! You WON!";
+        "🎉 Congrats " + name + ", You Won!";
       } else {
         document.getElementById("result").innerHTML =
-        "😢 Sorry " + name + ", try again!";
+        "😢 Sorry " + name + ", Try Again!";
       }
     }
   </script>
